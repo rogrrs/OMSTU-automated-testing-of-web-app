@@ -1,0 +1,38 @@
+# ===== Build artifacts =====
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+TestResults/
+*.user
+*.suo
+.vs/
+
+# ===== State & tools (never committed) =====
+# STATE_DIR for the launchers (installed-sha.txt and other runtime data)
+data/
+# Locally bootstrapped toolchain, if placed inside the project
+tools/
+
+# ===== OS / editor junk =====
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+
+# ===== Secrets (never commit) =====
+*.token
+.env
+
+# Test results and temporary files
+*.trx
+*.coverage
+*.coveragexml
+*.tmp
+*.temp
+*.cache
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- net48: runs natively on Windows 10 (like the course Example2 project).
+         net8.0: runs the same tests on modern .NET, including headless Linux. -->
+    <TargetFrameworks>net48;net8.0</TargetFrameworks>
+    <LangVersion>10</LangVersion>
+    <RootNamespace>AutoTests</RootNamespace>
+    <AssemblyName>AutoTests</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Infrastructure package required by "dotnet test" (test host). Not a test framework. -->
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <!-- Lets the net48 target build on any machine (no .NET Framework targeting
+         pack needed). Build-time only, no runtime effect. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <!-- Selenium is newer than the course example to enable Selenium Manager. -->
+    <PackageReference Include="DotNetSeleniumExtras.WaitHelpers" Version="3.11.0" />
+    <PackageReference Include="NSelene" Version="1.0.0-alpha10" />
+    <PackageReference Include="NUnit" Version="3.12.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="3.16.1" />
+    <PackageReference Include="Selenium.Support" Version="4.27.0" />
+    <PackageReference Include="Selenium.WebDriver" Version="4.27.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Ind1: the browser demo uses the framework fragment from independent/Ind1 -->
+    <ProjectReference Include="..\..\independent\Ind1\Ind1.Framework\Ind1.Framework.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Test data files (e.g. the file for the upload test) are copied next to the test dll -->
+    <None Include="TestData\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

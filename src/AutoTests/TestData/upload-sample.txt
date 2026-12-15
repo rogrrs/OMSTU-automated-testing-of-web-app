@@ -1,0 +1,2 @@
+This file is uploaded by the automated tests (Lab 2, test 6).
+DemoQA upload check: name = upload-sample.txt
