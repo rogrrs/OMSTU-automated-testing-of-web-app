@@ -6,8 +6,6 @@
 - **Задания**: https://github.com/ZykinIYu/Selenium
 - **Пример-шаблон**: https://github.com/ZykinIYu/Example2
 
-## Работа (VSCode / командная строка)
-
 ```bat
 scripts\install.bat              ;; установка/обновление: SDK, пакеты, сборка
 scripts\start.bat                ;; меню запуска тестов
@@ -17,19 +15,6 @@ dotnet test AutoTests.sln -c Release -f net8.0                ;; всё: Lab1-La
 dotnet test AutoTests.sln -c Release -f net8.0 --filter "FullyQualifiedName~Lab3"
 dotnet test independent\Ind1\Ind1.Tests\Ind1.Tests.csproj -c Release -f net8.0   ;; только Ind1
 ```
-
-Переменная окружения `AUTO_TESTS_HEADLESS=1` — запуск без окна браузера.
-
-## Структура
-
-| Путь | Что здесь |
-|---|---|
-| `src/AutoTests/` | Тесты лаб: `Lab1Tests.cs` … `Lab8Tests.cs` (тесты 1–22), `BaseTest.cs` |
-| `independent/Ind1/` | Самост. работа (drom.ru): `Ind1.Framework` (фреймворк) + `Ind1.Tests` (5 тестов) |
-| `reports/` | Отчёты по лабам и Ind1: `.md` и `.docx` |
-| `scripts/` | `install.bat`, `start.bat`, `stop.bat`, скрипты сборки отчёта |
-| `launchers/` | Запуск тестов и сборки отчётов, удаление компонентов |
-| `data/` | Служебные данные (в `.gitignore`, не удаляются) |
 
 ## Chrome и ChromeDriver
 
