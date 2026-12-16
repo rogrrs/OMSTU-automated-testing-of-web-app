@@ -25,7 +25,7 @@ echo    [6] Lab 5  - tests 13-15
 echo    [7] Lab 6  - tests 16-18
 echo    [8] Lab 7  - tests 19-21
 echo    [9] Lab 8  - test 22
-echo    [I] Ind1   - 5 module tests + drom.ru browser demo
+echo    [I] Ind1   - 5 unit tests + 5 drom.ru browser tests
 echo    [C] Custom - type any part of a test name
 echo    [Q] Quit
 echo.
