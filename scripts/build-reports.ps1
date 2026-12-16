@@ -240,8 +240,13 @@ try {
     $body.Add('3) AdvertParser — разбор марки, модели и года из заголовка;')
     $body.Add('4) DromUrlBuilder — формирование адреса каталога по параметрам поиска;')
     $body.Add('5) DromUrlBuilder и SearchQuery — нормализацию параметров и обработку некорректных значений.')
-    $body.Add('Два дополнительных браузерных теста открывают каталог и объявление на сайте drom.ru и проверяют полученные данные автомобиля.')
-    $body.Add('Браузерные демонстрации не являются пятью модульными тестами; следует уточнить у преподавателя, ожидаются ли вместо модульных тестов пять браузерных сценариев.')
+    $body.Add('Пять дополнительных браузерных тестов проверяют каталог, страницу объявления, фильтрацию по году и цене и переход на вторую страницу drom.ru.')
+    $body.Add('1) Demo1 — открыть каталог Toyota Camry и проверить данные первой карточки.')
+    $body.Add('2) Demo2 — открыть карточку кликом и сравнить марку, модель, год и цену со страницей объявления.')
+    $body.Add('3) Demo3 — проверить марку, модель и год в первых доступных карточках каталога с фильтром 2019 года.')
+    $body.Add('4) Demo4 — проверить цену в первых доступных карточках каталога с заданным диапазоном цен.')
+    $body.Add('5) Demo5 — открыть вторую страницу каталога, проверить смену первой карточки и вернуться назад.')
+    $body.Add('Пять модульных тестов и пять браузерных сценариев — разные наборы проверок; фактические результаты каждого приведены отдельно.')
     $body.Add('# 3. Среда и инструменты')
     $body.Add('C#, .NET 8, NUnit, Selenium WebDriver и Google Chrome. Модульные тесты не используют браузер; браузерные демонстрации зависят от доступности и текущего состояния сайта.')
     $body.Add('# 4. Результаты выполнения')
@@ -252,11 +257,11 @@ try {
     Add-CodeExcerpt $body 'independent\Ind1\Ind1.Tests\Ind1UnitTests.cs'
     $body.Add('# 6. Вывод')
     $indResults = @($browser.Results) + @($units.Results)
-    if ($browser.Results.Count -ne 2 -or $units.Results.Count -ne 5) { $script:incomplete = $true }
-    if ($browser.ExitCode -ne 0 -or $units.ExitCode -ne 0 -or $browser.Results.Count -ne 2 -or $units.Results.Count -ne 5 -or @($indResults | Where-Object { $_.GetAttribute('outcome') -ne 'Passed' }).Count -gt 0) {
+    if ($browser.Results.Count -ne 5 -or $units.Results.Count -ne 5) { $script:incomplete = $true }
+    if ($browser.ExitCode -ne 0 -or $units.ExitCode -ne 0 -or $browser.Results.Count -ne 5 -or $units.Results.Count -ne 5 -or @($indResults | Where-Object { $_.GetAttribute('outcome') -ne 'Passed' }).Count -gt 0) {
         $body.Add('Не все результаты самостоятельной работы подтверждены в этом прогоне; фактические статусы и сообщения приведены выше.')
     } else {
-        $body.Add('В данном прогоне пять модульных тестов и два дополнительных браузерных теста завершились успешно.')
+        $body.Add('В данном прогоне пять модульных тестов и пять дополнительных браузерных тестов завершились успешно.')
     }
     Add-Logs $name @($browser, $units)
 
