@@ -48,6 +48,27 @@ namespace Ind1.Framework.Pages
             return title.GetAttribute("href");
         }
 
+        /// <summary>Clicks the first advert and switches to its tab if the site opens one.</summary>
+        public void OpenFirstAdvert()
+        {
+            string originalWindow = driver.CurrentWindowHandle;
+            string originalUrl = driver.Url;
+            int windowCount = driver.WindowHandles.Count;
+            WaitVisible(AdvertCard).FindElement(AdvertTitle).Click();
+            wait.Until(d => d.WindowHandles.Count > windowCount || d.Url != originalUrl);
+            if (driver.WindowHandles.Count > windowCount)
+            {
+                foreach (string handle in driver.WindowHandles)
+                {
+                    if (handle != originalWindow)
+                    {
+                        driver.SwitchTo().Window(handle);
+                        break;
+                    }
+                }
+            }
+        }
+
         /// <summary>Opens the N-th page of the same search (drom.ru: /pageN/).</summary>
         public void GoToPage(int pageNumber)
         {
